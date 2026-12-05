@@ -131,7 +131,10 @@ export const requestResetEmail = async (req, res) => {
       html,
     });
   } catch {
-    createHttpError(500, 'Failed to send the email, please try again later.');
+    throw createHttpError(
+      500,
+      'Failed to send the email, please try again later.',
+    );
   }
 
   res.status(200).json({ message: 'Password reset email sent successfully' });

@@ -11,11 +11,11 @@ export const updateUserAvatar = async (req, res) => {
 
   const uploadFile = await saveFileToCloudinary(file.buffer, user._id);
 
-  await User.findOneAndUpdate(
+  const updateUser = await User.findOneAndUpdate(
     { _id: user._id },
     { avatar: uploadFile.secure_url },
     { returnDocument: 'after' },
   );
 
-  res.status(200).json({ url: user.avatar });
+  res.status(200).json({ url: updateUser.avatar });
 };

@@ -12,7 +12,7 @@ export const saveFileToCloudinary = async (buffer, userId) => {
     folder: 'noteHub/users/avatars',
     public_id: `avatar-${userId}`,
     overwrite: true,
-    resourse_type: 'image',
+    resource_type: 'image',
     unique_filename: false,
     transformation: [
       { width: 500, height: 500, crop: 'fill', gravity: 'auto' },
